@@ -1,0 +1,254 @@
+NODE.JS BACKEND TECHNICAL ROUND
+PROJECT: SOCIAL MEDIA REST API (INSTAGRAM-LIKE)
+
+TECH STACK
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcrypt
+
+DURATION
+90-120 minutes
+
+DIFFICULTY
+Intermediate to Advanced
+
+
+1. AUTHENTICATION APIs
+
+POST /api/auth/register
+- Register a new user.
+- Hash password using bcrypt.
+- Email must be unique.
+- Validate request body.
+- Handle duplicate email errors.
+
+POST /api/auth/login
+- Login using email and password.
+- Verify password.
+- Return a JWT token.
+- Handle invalid credentials.
+
+GET /api/auth/me
+- Protected route.
+- Return the currently logged-in user's details.
+
+
+2. USER APIs
+
+GET /api/users/:id
+- Get user profile.
+
+PUT /api/users/profile
+- Update logged-in user's profile.
+
+POST /api/users/:id/follow
+- Follow another user.
+
+DELETE /api/users/:id/follow
+- Unfollow a user.
+
+GET /api/users/:id/followers
+- Get user's followers.
+
+GET /api/users/:id/following
+- Get users this user follows.
+
+REQUIREMENTS
+- A user cannot follow themselves.
+- A user cannot follow the same person twice.
+- Prevent duplicate follow relationships.
+- Return follower and following counts.
+
+
+3. POST APIs
+
+POST /api/posts
+- Create a post.
+
+GET /api/posts
+- Get all posts with pagination.
+
+GET /api/posts/:id
+- Get a single post.
+
+PUT /api/posts/:id
+- Update a post.
+
+DELETE /api/posts/:id
+- Delete a post.
+
+POST /api/posts/:id/like
+- Like a post.
+
+DELETE /api/posts/:id/like
+- Unlike a post.
+
+REQUIREMENTS
+- Only authenticated users can create posts.
+- Only post owners can update or delete their posts.
+- A user cannot like the same post twice.
+- Include like count and comment count.
+- Implement pagination.
+
+
+4. COMMENT APIs
+
+POST /api/posts/:id/comments
+- Add a comment.
+
+GET /api/posts/:id/comments
+- Get comments with pagination.
+
+PUT /api/comments/:id
+- Update a comment.
+
+DELETE /api/comments/:id
+- Delete a comment.
+
+REQUIREMENTS
+- Only comment owners can edit or delete their comments.
+- Validate that the post exists.
+- Support pagination.
+
+
+5. MONGODB DATABASE DESIGN
+
+USERS COLLECTION
+
+{
+  _id: ObjectId,
+  name: String,
+  email: String,
+  password: String,
+  bio: String,
+  profileImage: String,
+  createdAt: Date
+}
+
+POSTS COLLECTION
+
+{
+  _id: ObjectId,
+  user: ObjectId,
+  caption: String,
+  images: [String],
+  createdAt: Date,
+  updatedAt: Date
+}
+
+FOLLOWS COLLECTION
+
+{
+  follower: ObjectId,
+  following: ObjectId,
+  createdAt: Date
+}
+
+LIKES COLLECTION
+
+{
+  user: ObjectId,
+  post: ObjectId,
+  createdAt: Date
+}
+
+COMMENTS COLLECTION
+
+{
+  user: ObjectId,
+  post: ObjectId,
+  text: String,
+  createdAt: Date
+}
+
+
+6. IMPORTANT MONGOOSE INDEXES
+
+Prevent duplicate follow relationships:
+
+FollowSchema.index(
+  { follower: 1, following: 1 },
+  { unique: true }
+);
+
+Prevent duplicate likes:
+
+LikeSchema.index(
+  { user: 1, post: 1 },
+  { unique: true }
+);
+
+
+7. ADDITIONAL ADVANCED CHALLENGES
+
+1. Build a feed API showing posts from followed users.
+2. Search users by name.
+3. Search posts by caption.
+4. Sort posts by latest.
+5. Implement rate limiting on login.
+6. Handle concurrent like requests safely.
+7. Use MongoDB aggregation to calculate followers, following, and likes.
+8. Implement soft deletion.
+9. Add image upload using Cloudinary.
+10. Optimize slow MongoDB queries using indexes.
+
+
+8. EXPECTED PROJECT FOLDER STRUCTURE
+
+src/
+  config/
+  models/
+  controllers/
+  services/
+  routes/
+  middlewares/
+  utils/
+  app.js
+  server.js
+
+
+9. INTERVIEW EVALUATION
+
+Code structure:             15 marks
+API implementation:         25 marks
+MongoDB design:             15 marks
+Authentication/security:    20 marks
+Error handling:             15 marks
+Code quality:               10 marks
+
+TOTAL:                     100 marks
+
+
+10. FIRST ASSIGNMENT
+
+Start by implementing these three APIs:
+
+1. POST /api/auth/register
+2. POST /api/auth/login
+3. GET /api/auth/me
+
+RULES
+- Use Node.js + Express.js + MongoDB (Mongoose).
+- Follow MVC architecture.
+- Use JWT and bcrypt.
+- Implement proper error handling.
+- Do not put all business logic inside controllers.
+- Keep controllers, services, models, routes, and middleware separate.
+
+WHAT THE INTERVIEWER WILL EVALUATE
+- Code structure
+- API implementation
+- MongoDB schema design
+- Authentication and security
+- Error handling
+- Code quality
+
+INTERVIEW RULE
+Write the code yourself without AI-generated solutions.
+Share your implementation for review. Review will cover bugs, edge cases, security issues, performance, and follow-up interview questions.
+
+START HERE
+Set up the project and implement the User model first.
